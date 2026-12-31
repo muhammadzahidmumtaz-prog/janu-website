@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Janu Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Welcome</h1>
+<p id="msg">Sign in to continue</p>
+<button id="loginBtn">Sign in with Google</button>
+<button id="logoutBtn" style="display:none">Sign out</button>
+<p><a class="navbtn" href="index.html">Back Home</a></p>  
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const firebaseConfig = {apiKey:"AIzaSyD1tdFU5ajb9GRUihf4bdX4eXNKZBCyCb0"};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+loginBtn.onclick = () => signInWithPopup(auth, provider);
+logoutBtn.onclick = () => signOut(auth);
+onAuthStateChanged(auth, user => {
+  if (user) {
+    msg.textContent = "Welcome, " + user.displayName;
+    loginBtn.style.display = "none";
+    logoutBtn.style.display = "inline-block";
+  } else {
+    msg.textContent = "Sign in to continue";
+    loginBtn.style.display = "inline-block";
+    logoutBtn.style.display = "none";
+  }
+});
+</script>
+</body>
+</html>
