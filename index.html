@@ -3,11 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Janu Website - Kids, Islamic History, Informative Videos</title>
+<meta name="description" content="Janu Website: kids stories, Islamic history, informative Urdu videos, news and free AI tools.">
 </head>
 <link rel="stylesheet" href="style.css">
 <body>
     <h1>Janu Website</h1>
+    <img src="janu.jpg" width="160" style="border-radius:50%">
 <p>Welcome to my first website</p>
 <p><a class="navbtn" href="about.html">About Janu</a> <a class="navbtn" href="channels.html">My Channels</a></p>
 <a class="navbtn" href="login.html">Login</a>
@@ -52,5 +54,7 @@
   const db=getFirestore(app);
   window.sendName=async()=>{if(document.getElementById("name").value==""||document.getElementById("message").value==""||document.getElementById("phone").value==""){document.getElementById("thanks").innerText="Write name, message and phone";return;}document.getElementById("thanks").innerText="Sending...";await addDoc(collection(db,"contacts"),{name:document.getElementById("name").value,message:document.getElementById("message").value,phone:document.getElementById("code").value+" "+document.getElementById("phone").value,createdAt:serverTimestamp()});document.getElementById("thanks").innerText="Thank you! Your message is saved.";document.getElementById("name").value="";document.getElementById("message").value="";document.getElementById("phone").value="";}
 </script>
+
+<footer><p>© 2026 Janu Website | Muhammad Zahid</p></footer>
 </body>
 </html>
