@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News - Janu Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Today News</h1>
+<div id="news">Loading news...</div>
+<p><a class="navbtn" href="index.html">Back Home</a></p>
+<script>
+fetch("https://api.rss2json.com/v1/api.json?rss_url=https://www.dawn.com/feeds/home")
+.then(r=>r.json())
+.then(d=>{
+  news.innerHTML=d.items.slice(0,10).map(x=>`<div class="card"><a href="${x.link}" target="_blank">${x.title}</a></div>`).join("");
+})
+.catch(()=>news.textContent="News not loaded");
+</script>  
+</body>
+</html>
