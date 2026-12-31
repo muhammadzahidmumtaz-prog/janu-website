@@ -1,0 +1,16 @@
+body{font-family:Arial;background:radial-gradient(circle at top,#0e7490,#020617 55%);color:white;text-align:center;padding:40px;margin:0;min-height:100vh}
+button{background:#14b8a6;color:white;border:0;padding:12px 26px;border-radius:10px;cursor:pointer;font-weight:bold}
+.card{background:rgba(255,255,255,.08);backdrop-filter:blur(8px);border:1px solid rgba(45,212,191,.35);margin:12px auto;padding:18px;width:280px;border-radius:16px}
+input,select{padding:12px;border:0;border-radius:10px;margin:4px}
+#thanks{color:#2dd4bf;font-weight:bold}
+body{background:radial-gradient(circle at 20% 10%,#7c3aed,transparent 35%),radial-gradient(circle at 85% 15%,#0891b2,transparent 35%),radial-gradient(circle at 50% 90%,#db2777,transparent 35%),#020617}
+a{color:white;text-decoration:none;font-weight:bold}
+.card{display:inline-block;margin:8px}
+.card:hover{background:rgba(45,212,191,.25);transform:translateY(-3px)}
+#name,#message,#phone{width:min(420px,88%);display:block;margin:10px auto}
+#code{width:90px}
+#code{display:inline-block;width:85px}
+#phone{display:inline-block;width:min(325px,70%)}
+button[onclick="sendName()"]{display:block;width:min(445px,92%);margin:12px auto}
+button[onclick="sendName()"]{display:block;width:min(445px,92%);margin:12px auto}
+.navbtn{display:inline-block;background:rgba(255,255,255,.12);border:1px solid #2dd4bf;padding:10px 22px;border-radius:999px}

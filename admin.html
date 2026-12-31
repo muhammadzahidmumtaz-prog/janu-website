@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Admin Messages</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <h1>Admin Messages</h1>
+        <button id="login">Sign in with Google</button>
+        <p id="msg">Sign in to see messages.</p>
+        <div id="list"></div>
+        <p><a class="navbtn" href="index.html">← Back Home</a></p>
+        <script type="module">import{initializeApp}from"https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";import{getFirestore,collection,getDocs}from"https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";import{getAuth,GoogleAuthProvider,signInWithPopup}from"https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";const firebaseConfig={apiKey:"AIzaSyD1tdFU5ajb9GRUihf4bdX4eXNKZBCyCb0",
+    authDomain: "januwebsite.firebaseapp.com",
+    projectId: "januwebsite",
+    storageBucket: "januwebsite.firebasestorage.app",
+    messagingSenderId: "323168067109",
+    appId: "1:323168067109:web:5ef298b375d281bfee69cc"};const app=initializeApp(firebaseConfig);const db=getFirestore(app);const auth=getAuth(app);document.getElementById("login").onclick=async()=>{try{const r=await signInWithPopup(auth,new GoogleAuthProvider());document.getElementById("msg").innerText="Welcome "+r.user.email;const s=await getDocs(collection(db,"contacts"));document.getElementById("list").innerHTML="";s.forEach(d=>{const x=d.data();document.getElementById("list").innerHTML+="<div class=card>"+x.name+"<br>"+(x.phone||"No phone")+"<br>"+x.message+"</div>";});}catch(e){document.getElementById("msg").innerText=e.message;}};</script>
+    </body>
+    </html>

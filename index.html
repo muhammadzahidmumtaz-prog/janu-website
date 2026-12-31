@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<link rel="stylesheet" href="style.css">
+<body>
+    <h1>Janu Website</h1>
+<p>Welcome to my first website</p>
+<p><a class="navbtn" href="about.html">About Janu</a> <a class="navbtn" href="channels.html">My Channels</a></p>
+<button onclick="alert('Hello Janu')">Click Me</button>
+<h2>My Channels</h2>
+<a class="card" href="https://youtube.com/@janusworldpk">Janu's World</a>
+<a class="card" href="https://youtube.com/@islamichistorywithjanu">Islamic History</a>
+<a class="card" href="https://youtube.com/@januinformative">Janu Informative</a>
+<h2>Contact</h2>
+<input id="name" placeholder="Your name">
+<input id="message" placeholder="Your message">
+<select id="code"><option>+92</option><option>+1</option><option>+44</option><option>+971</option><option>+966</option><option>+61</option><option>+49</option><option>+33</option><option>+91</option><option>+880</option></select>
+<input id="phone" type="tel" placeholder="300 1234567">
+<button onclick="sendName()">Send</button>
+<p id="thanks"></p>
+<script type="module">
+  
+  import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+  
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  const firebaseConfig = {
+    apiKey: "AIzaSyD1tdFU5ajb9GRUihf4bdX4eXNKZBCyCb0",
+    authDomain: "januwebsite.firebaseapp.com",
+    projectId: "januwebsite",
+    storageBucket: "januwebsite.firebasestorage.app",
+    messagingSenderId: "323168067109",
+    appId: "1:323168067109:web:5ef298b375d281bfee69cc"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+
+  const db=getFirestore(app);
+  window.sendName=async()=>{if(document.getElementById("name").value==""||document.getElementById("message").value==""||document.getElementById("phone").value==""){document.getElementById("thanks").innerText="Write name, message and phone";return;}document.getElementById("thanks").innerText="Sending...";await addDoc(collection(db,"contacts"),{name:document.getElementById("name").value,message:document.getElementById("message").value,phone:document.getElementById("code").value+" "+document.getElementById("phone").value,createdAt:serverTimestamp()});document.getElementById("thanks").innerText="Thank you! Your message is saved.";document.getElementById("name").value="";document.getElementById("message").value="";document.getElementById("phone").value="";}
+</script>
+</body>
+</html>
