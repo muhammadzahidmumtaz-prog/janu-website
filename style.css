@@ -14,3 +14,4 @@ a{color:white;text-decoration:none;font-weight:bold}
 button[onclick="sendName()"]{display:block;width:min(445px,92%);margin:12px auto}
 button[onclick="sendName()"]{display:block;width:min(445px,92%);margin:12px auto}
 .navbtn{display:inline-block;background:rgba(255,255,255,.12);border:1px solid #2dd4bf;padding:10px 22px;border-radius:999px}
+body::before{content:"";position:fixed;inset:0;background:url("janu.jpg") center/cover;filter:blur(18px);opacity:.35;z-index:-1}
